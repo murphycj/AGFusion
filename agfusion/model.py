@@ -460,21 +460,25 @@ class Fusion:
 
             filename = os.path.join(out_dir, name + "." + file_type)
 
-            pplot = plot.PlotFusionProtein(
-                filename=filename,
-                width=width,
-                height=height,
-                dpi=dpi,
-                scale=scale,
-                fontsize=fontsize,
-                colors=colors,
-                rename=rename,
-                no_domain_labels=no_domain_labels,
-                transcript=transcript,
-                exclude=exclude,
-            )
-            pplot.draw()
-            pplot.save()
+            # A predicted protein can have zero length, for example with
+            # --noncanonical transcript combinations; skip its protein diagram
+            # instead of failing while scaling the empty protein.
+            if transcript.protein_length:
+                pplot = plot.PlotFusionProtein(
+                    filename=filename,
+                    width=width,
+                    height=height,
+                    dpi=dpi,
+                    scale=scale,
+                    fontsize=fontsize,
+                    colors=colors,
+                    rename=rename,
+                    no_domain_labels=no_domain_labels,
+                    transcript=transcript,
+                    exclude=exclude,
+                )
+                pplot.draw()
+                pplot.save()
 
             filename = os.path.join(out_dir, name + ".exon." + file_type)
 
